@@ -171,23 +171,28 @@ if (!exists("public/theme.js")) {
 const symbol = path.join(SKILL_DIR, "assets/logos/symbol_color_light.svg");
 if (isNext) {
   const layout = ["src/app/layout.tsx", "src/app/layout.jsx", "app/layout.tsx", "app/layout.jsx"].find(exists);
-  if (layout && read(layout).includes('<html lang="en">') && !read(layout).includes("next/font")) {
-    const code = read(layout)
-      .replace(/((?:^import .*\n)+)/m, `import { Plus_Jakarta_Sans, Quicksand } from "next/font/google";\n$1
+  if (layout) {
+    let code = read(layout);
+    if (!code.includes("--font-quicksand") && code.includes('<html lang="en">')) {
+      code = code
+        .replace(/((?:^import .*\n)+)/m, `import { Plus_Jakarta_Sans, Quicksand } from "next/font/google";\n$1
 const quicksand = Quicksand({ subsets: ["latin"], variable: "--font-quicksand" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 `)
-      .replace(
-        '<html lang="en">',
-        `<html lang="en" className={\`\${quicksand.variable} \${jakarta.variable}\`} suppressHydrationWarning>
+        .replace('<html lang="en">', '<html lang="en" className={`${quicksand.variable} ${jakarta.variable}`}>');
+    }
+    if (!code.includes("/theme.js") && !/<head[\s>]/.test(code)) {
+      // theme.js changes the class before React starts, which is why <html> needs suppressHydrationWarning.
+      code = code.replace(/<html\b([^>]*)>/, (_, attributes) =>
+        `<html${attributes}${attributes.includes("suppressHydrationWarning") ? "" : " suppressHydrationWarning"}>
       <head>
         <script src="/theme.js" />
-      </head>`
-      );
+      </head>`);
+    }
     write(layout, code);
-    done(`Fonts and theme script added to ${layout}`);
-  } else if (layout && !read(layout).includes("--font-quicksand")) {
-    todo.push(`${layout}: load Quicksand and Plus Jakarta Sans with next/font as --font-quicksand and --font-jakarta, and add <script src="/theme.js" /> to <head>.`);
+    if (!code.includes("--font-quicksand")) todo.push(`${layout}: load Quicksand and Plus Jakarta Sans with next/font as --font-quicksand and --font-jakarta.`);
+    if (!code.includes("/theme.js")) todo.push(`${layout}: add <script src="/theme.js" /> to <head> and suppressHydrationWarning to <html>.`);
+    done(`Checked fonts and theme script in ${layout}`);
   }
   const iconDir = layout ? path.dirname(layout) : "src/app";
   if (!exists(`${iconDir}/icon.svg`) && !exists(`${iconDir}/favicon.ico`)) fs.copyFileSync(symbol, at(iconDir, "icon.svg"));
