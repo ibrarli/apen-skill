@@ -34,7 +34,7 @@ npx --yes create-apen@latest my-app --preset pern \
   --extras docker,prettier,ci,env --ai agents,claude,skills,mcp --yes
 ```
 
-- If `--help` lists `apen-ui` and `apen-icons` under `--extras`, add both. Version 0.3.0 rejects them with `Unknown extra`, even though its README shows them.
+- If `--help` lists `apen-ui` and `apen-icons` under `--extras`, add both. Version 0.3.0 does not have them yet and stops with `Unknown extra`. Either way, run the setup script below: it fills in whatever is missing.
 - `--yes` gives feature-based folders, PascalCase components, TypeScript, Tailwind v4, TanStack Query and Zustand, and a layered backend. There are no flags for those choices. If the plan needs others, ask the person to run the command without `--yes`, or restructure right after scaffolding, before any feature exists.
 - For a product with many areas, change the Express backend to one folder per module (`src/modules/<name>/` with routes, controller, service, repository, schema) before the first feature. Moving it later is a big change.
 - Scaffolding a full-stack project runs `git init` and makes a first commit, unless it is already inside a repository.
