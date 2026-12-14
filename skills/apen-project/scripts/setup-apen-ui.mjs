@@ -109,6 +109,15 @@ if (!exists("apen.json")) {
 
 // 2. Components and icons.
 const wanted = [...new Set([...CORE, ...extra])];
+// create-apen copies components from the apen-ui version it was released with, which can be older than the latest.
+// Files nobody has touched since the scaffold commit are replaced; everything else is left alone.
+const uiPath = `src/${JSON.parse(read("apen.json")).aliases.ui.replace(/^[@~]\//, "")}`;
+const gitOutput = (...args) => spawnSync("git", args, { cwd: app, encoding: "utf8" }).stdout?.trim() ?? "";
+const untouched = wanted.filter((name) => {
+  const file = `${uiPath}/${name}.${ext}x`;
+  return exists(file) && !gitOutput("status", "--porcelain", "--", file) && gitOutput("log", "-1", "--format=%s", "--", file) === "chore: scaffold project with create-apen";
+});
+if (untouched.length) run("npx", ["--yes", "apen-ui@latest", "add", ...untouched, "--overwrite", "--yes"]);
 run("npx", ["--yes", "apen-ui@latest", "add", ...wanted, "--yes"]);
 const missing = ["apen-icons", ...(isNext ? [] : ["@fontsource-variable/quicksand", "@fontsource-variable/plus-jakarta-sans"])]
   .filter((name) => !packages()[name]);

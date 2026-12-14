@@ -54,6 +54,13 @@ if (fs.existsSync(path.join(app, "index.html"))) files.push(path.join(app, "inde
 
 const uiDir = apen && path.join(app, apen.aliases.ui.replace(/^[@~]/, fs.existsSync(path.join(app, "src")) ? "src" : "."));
 const PALETTE = /\b(?:bg|text|border|ring|from|via|to|fill|stroke|divide|outline|shadow|decoration|accent|caret|placeholder)-(?:(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}|white|black)\b/g;
+// Copies from before apen-ui 0.3.1 put status colours on their own tint, which is too faint to read in light mode.
+const FAINT = { badge: /text-warning"/, alert: /text-warning"/, "stat-card": /bg-success\/12 text-success"/, sidebar: /data-\[active=true\]:text-primary/ };
+for (const [name, old] of Object.entries(FAINT)) {
+  const file = uiDir && [`${name}.tsx`, `${name}.jsx`].map((base) => path.join(uiDir, base)).find((full) => fs.existsSync(full));
+  if (file && old.test(fs.readFileSync(file, "utf8"))) warnings.push(`${path.relative(app, file)}: text too faint in light mode. Update it with npx apen-ui@latest add ${name} --overwrite (this replaces edits made to the file)`);
+}
+
 const all = files.map((file) => fs.readFileSync(file, "utf8")).join("\n");
 if (!/quicksand/i.test(all)) errors.push("Quicksand is not loaded (headings)");
 if (!/jakarta/i.test(all)) errors.push("Plus Jakarta Sans is not loaded (text)");

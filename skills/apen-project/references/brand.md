@@ -39,11 +39,13 @@ In code use Apen UI's tokens, never hex values or Tailwind's palette (`bg-neutra
 | `text-brand-blue-ink` (`#00649a`, dark `#00aeef`) | 5.8:1 or better | Blue for links and small text |
 | `text-muted-foreground` | 5.3:1 or better | Fine for small text |
 
-**Status colours fail as small text in light mode** (green 2.9:1, amber 1.9:1, red 3.4:1 and blue 2.3:1 on a badge's own tint), and Apen UI's badges use them that way. Let the tint carry the colour and keep the words neutral, with an icon or dot so colour is not the only signal:
+**Status colours are too light for small text in light mode** (amber is under 2:1, the others 2.3 to 3.4:1 on their own tint). `Badge`, `Alert`, `StatCardTrend` and the active sidebar link take care of it from apen-ui 0.3.1 on, so use those and don't override their text colour. For tinted text of your own, use the same half-and-half mix with the text colour, which passes in both themes:
 
 ```tsx
-<Badge variant="warning" className="text-foreground dark:text-warning"><Clock /> Overdue</Badge>
+<span className="bg-warning/15 text-[color:color-mix(in_oklab,var(--warning)_50%,var(--foreground))]">Overdue</span>
 ```
+
+Colour is never the only signal: the word, an icon or an arrow says it too. Projects made earlier have the old, faint copies; `scripts/check-brand.mjs` finds them and says how to update.
 
 White on orange buttons is the brand's own choice, so keep it, and keep those labels short and semibold.
 

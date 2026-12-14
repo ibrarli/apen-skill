@@ -37,25 +37,23 @@ Run `npx apen-ui@latest list` first: the registry grows, and a component you are
 
 | Need | Apen UI |
 | --- | --- |
-| Actions | `button` (`default` main, `brand` for the one hero action, `outline` or `secondary` beside it, `ghost` in toolbars, `destructive` to delete). Disable it and show a spinner while saving; newer versions do this with `loading` |
-| Forms | `input`, `textarea`, `label`, `select`, `checkbox`, `switch`, `radio-group`, `slider` |
-| Numbers | `stat-card`, `progress` |
-| Lists | `table`, `card`, `badge`, `avatar`, `pagination` |
-| Feedback | `alert`, `skeleton`, `tooltip` |
-| Over the page | `dialog`, `dropdown-menu`, `popover` |
-| Finding your way | `sidebar`, `navbar`, `tabs`, `breadcrumb`, `accordion` |
+| Actions | `button` (`default` main, `brand` for the one hero action, `outline` or `secondary` beside it, `ghost` in toolbars, `destructive` to delete). Set `loading` while saving |
+| Forms | `input`, `textarea`, `label`, `select`, `checkbox`, `switch`, `radio-group`, `slider`, `combobox` to search a long list, `date-picker`, `calendar`, `file-upload`, `stepper` for long forms |
+| Numbers | `stat-card`, `progress`, `chart` |
+| Lists | `data-table` with search, sorting and pages; `table` for a short one; `card`, `badge`, `avatar`, `pagination` |
+| Feedback | `toast` after an action, `alert` on the page, `skeleton`, `tooltip` |
+| Over the page | `dialog`, `alert-dialog` to confirm a delete, `sheet`, `dropdown-menu`, `context-menu`, `popover` |
+| Finding your way | `sidebar`, `navbar`, `tabs`, `breadcrumb`, `accordion`, `command` for ⌘K search |
 
 If something is missing, compose it from these and the tokens, in the project's shared components folder. Don't edit the copied files in `ui/` for one screen's sake and don't bring in a second component library.
 
 Worth knowing about the current components:
 
 - `SidebarInset` already renders `<main>`. Put a `<div>` inside it, or the page has two mains.
-- The active sidebar link is orange on an orange tint, 3:1 in light mode. Add `className="data-[active=true]:text-brand-orange-ink"` to `SidebarMenuButton`.
-- Status badges need neutral text in light mode (brand.md, "Contrast").
 - A table wider than a phone scrolls inside its own box. Give that box a name and keyboard access (`tabIndex={0}`, `role="region"`, `aria-label`), or show cards on phones.
-- Tailwind only sees whole class names. Write `dark:text-warning`, not `` `dark:text-${tone}` ``.
+- Tailwind only sees whole class names. Write `bg-warning/15`, not `` `bg-${tone}/15` ``.
 
-Charts: use `--chart-1` to `--chart-5` in order if the theme has them, otherwise orange and blue first. Label directly, keep grid lines faint, and never tell a story by colour alone.
+Charts: use Apen UI's `chart`, which needs no chart library and takes `--chart-1` to `--chart-5` in order. Label directly, keep grid lines faint, and never tell a story by colour alone.
 
 ## Every state
 

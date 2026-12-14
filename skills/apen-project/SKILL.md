@@ -51,7 +51,7 @@ Turn the plan into the list in design.md ("What to hand over"). Reuse the Apen s
 
 ```bash
 npx --yes create-apen@latest --help          # flags change between versions
-npx --yes create-apen@latest my-app --preset pern --extras docker,prettier,ci,env --ai agents,claude,skills,mcp --yes
+npx --yes create-apen@latest my-app --preset pern --extras docker,prettier,ci,env,apen-ui,apen-icons --ai agents,claude,skills,mcp --yes
 node <skill>/scripts/setup-apen-ui.mjs my-app/frontend sidebar stat-card table
 ```
 

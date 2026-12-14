@@ -31,10 +31,10 @@ Then, from the folder that should hold the project:
 
 ```bash
 npx --yes create-apen@latest my-app --preset pern \
-  --extras docker,prettier,ci,env --ai agents,claude,skills,mcp --yes
+  --extras docker,prettier,ci,env,apen-ui,apen-icons --ai agents,claude,skills,mcp --yes
 ```
 
-- If `--help` lists `apen-ui` and `apen-icons` under `--extras`, add both. Version 0.3.0 does not have them yet and stops with `Unknown extra`. Either way, run the setup script below: it fills in whatever is missing.
+- `apen-ui` and `apen-icons` need create-apen 0.4.0 or newer, and React or Next.js with Tailwind. Run the setup script below as well: create-apen copies components from the apen-ui version it was released with (0.4.0 has 0.2.2), and the script brings them up to date and adds what is missing.
 - `--yes` gives feature-based folders, PascalCase components, TypeScript, Tailwind v4, TanStack Query and Zustand, and a layered backend. There are no flags for those choices. If the plan needs others, ask the person to run the command without `--yes`, or restructure right after scaffolding, before any feature exists.
 - For a product with many areas, change the Express backend to one folder per module (`src/modules/<name>/` with routes, controller, service, repository, schema) before the first feature. Moving it later is a big change.
 - Scaffolding a full-stack project runs `git init` and makes a first commit, unless it is already inside a repository.
@@ -48,6 +48,7 @@ node <skill>/scripts/setup-apen-ui.mjs my-app/frontend sidebar stat-card table t
 Pass the folder with the web app's `package.json` (the project root for a frontend-only project) and the extra components the design needs. Works with React (Vite) and Next.js, and running it again is safe. It:
 
 - writes the Apen UI theme, `apen.json` with this project's folders, and the core components,
+- updates components the scaffold copied, as long as they are unchanged since the scaffold commit. So run it before editing them; files you have changed are never replaced,
 - installs `apen-icons` and self-hosts Quicksand and Plus Jakarta Sans,
 - adds `--brand-orange-ink` and `--brand-blue-ink` for small text,
 - adds `public/theme.js`, which sets dark mode before the first paint, and a favicon,
